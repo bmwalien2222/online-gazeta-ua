@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Gazeta UA — оголошення України</title>
+  <meta name="description" content="Online Gazeta UA — купуй, продавай та знаходь потрібні товари й послуги в Україні.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">ONLINE <span>GAZETA</span> UA</a>
+  <div class="header-actions">
+    <button class="login-btn" onclick="showLogin()">Увійти</button>
+    <button class="add-btn" onclick="showForm()">+ Подати оголошення</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Знаходь. Купуй. Продавай.</h1>
+    <p>Твоя онлайн-газета оголошень по всій Україні</p>
+
+    <div class="search">
+      <input id="searchInput" type="text"
+        placeholder="Що шукаєте? Наприклад, автомобіль...">
+      <button onclick="searchAds()">Знайти</button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="section">
+    <h2>Категорії оголошень</h2>
+    <div class="categories">
+      <button onclick="filterCategory('Авто')">🚗 Авто і транспорт</button>
+      <button onclick="filterCategory('Нерухомість')">🏠 Нерухомість</button>
+      <button onclick="filterCategory('Електроніка')">📱 Електроніка</button>
+      <button onclick="filterCategory('Дім')">🛋️ Дім і сад</button>
+      <button onclick="filterCategory('Запчастини')">⚙️ Запчастини</button>
+      <button onclick="filterCategory('Одяг')">👕 Одяг</button>
+      <button onclick="filterCategory('Робота')">💼 Робота</button>
+      <button onclick="filterCategory('Послуги')">🛠️ Послуги</button>
+      <button onclick="filterCategory('Тварини')">🐶 Тварини</button>
+      <button onclick="filterCategory('Інше')">📦 Інше</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Останні оголошення</h2>
+      <select id="sortSelect" onchange="sortAds()">
+        <option value="new">Спочатку нові</option>
+        <option value="cheap">Від дешевих</option>
+        <option value="expensive">Від дорогих</option>
+      </select>
+    </div>
+    <div id="adsList" class="ads-grid"></div>
+  </section>
+
+</main>
+
+<div id="adModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeForm()">✕</button>
+    <h2>Подати оголошення</h2>
+    <form id="adForm">
+      <input id="title" placeholder="Назва оголошення" required>
+      <select id="category" required>
+        <option value="">Оберіть категорію</option>
+        <option>Авто</option>
+        <option>Нерухомість</option>
+        <option>Електроніка</option>
+        <option>Дім</option>
+        <option>Запчастини</option>
+        <option>Одяг</option>
+        <option>Робота</option>
+        <option>Послуги</option>
+        <option>Тварини</option>
+        <option>Інше</option>
+      </select>
+      <input id="price" type="number" min="0" placeholder="Ціна в грн" required>
+      <input id="city" placeholder="Місто" required>
+      <input id="phone" type="tel" placeholder="Номер телефону" required>
+      <input id="image" type="url" placeholder="Посилання на фото (необов'язково)">
+      <textarea id="description" placeholder="Опис товару або послуги" required></textarea>
+      <button type="submit" class="add-btn">Опублікувати</button>
+    </form>
+  </div>
+</div>
+
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeLogin()">✕</button>
+    <h2>Особистий кабінет</h2>
+    <p>Демо-версія сайту. Реєстрація та авторизація будуть підключені до бази даних на наступному етапі.</p>
+  </div>
+</div>
+
+<footer>
+  <a href="#" class="logo">ONLINE <span>GAZETA</span> UA</a>
+  <p>© 2026 Online Gazeta UA. Усі права захищені.</p>
+  <p>Сервіс оголошень України</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
